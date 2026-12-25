@@ -1027,7 +1027,7 @@ function paintAcc(){const b=$('#acct'),p=$('#plpill');b.textContent=ACC.user?'Mi
  mark($('#rbtn'),'render');}
 $('#acct').addEventListener('click',authModal);
 if(HUB_URL){const a=$('#hubLink');a.href=HUB_URL;a.hidden=false;}
-function initAcc(){if(!window.FB)return;FB.onAuth(async u=>{ACC.user=u?{uid:u.uid,email:u.email||''}:null;ACC.plan='free';paintAcc();if(u){const pl=await FB.plan(u.uid);if(ACC.user&&ACC.user.uid===u.uid){ACC.plan=pl;paintAcc();}}
+function initAcc(){if(!window.FB)return;FB.onAuth(async u=>{ACC.user=u?{uid:u.uid,email:u.email||''}:null;ACC.plan='free';paintAcc();if(u){$('#plpill').hidden=true;const pl=await FB.plan(u.uid);if(ACC.user&&ACC.user.uid===u.uid){ACC.plan=pl;paintAcc();}}
   if(lvl()<GATES.render&&opt.quality)setQuality(false);});}
 if(window.FB||window.FB_ERROR)initAcc();else window.addEventListener('fb-ready',initAcc,{once:true});
 paintAcc();
