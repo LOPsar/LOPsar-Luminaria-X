@@ -1,19 +1,21 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Luminaria 3D</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.md input,.md select{width:100%;min-height:40px}.esc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.escb{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;padding:0 0 10px;overflow:hidden}.escb img,.noi{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;margin-bottom:6px;display:block}.escb b,.escb small{padding:0 10px}.escb small{color:var(--mut)}
+@media(max-width:700px){#top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:8px}#top>*,.actions>*{flex:none}.actions{flex-wrap:nowrap}.actions #hubLink{order:-1}#top .brand{font-size:0;gap:0}#hint{display:none}button,select{min-height:38px}}
+</style></head><body>
+<title>Luminaria X · LOPsar</title><meta name="theme-color" content="#0e1013">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: estudio oscuro de tres columnas (biblioteca | visor 3D | propiedades). Acento: ámbar tungsteno. */
-:root{--bg:#0c0e12;--panel:#14171d;--panel2:#1b1f27;--line:#272c36;--fg:#e8eaef;--mut:#8d95a5;--amber:#ffb347;--amber2:#3a2a12;--red:#ff6b5e;
+:root{--bg:#0e1013;--panel:#15181c;--panel2:#1d2126;--line:#2b3037;--fg:#ecebe6;--mut:#9a9fa8;--amber:#f5a524;--amber2:#3a2a12;--red:#ea6a5a;
 --ui:'Barlow Semi Condensed',system-ui,sans-serif;--disp:'Barlow Condensed',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.35 var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding-block:10px}
 #top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.brand{font:700 22px/1 var(--disp);letter-spacing:.14em;display:flex;align-items:center;gap:8px}
+.brand{font:700 22px/1 var(--disp);letter-spacing:.01em;display:flex;align-items:center;gap:8px}
 .brand i{font-style:normal;color:var(--amber)}
-.mark{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--amber) 45%,transparent 70%);box-shadow:0 0 12px var(--amber)}
+.mark{width:9px;height:21px;background:var(--amber);transform:skewX(-14deg)}
 .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-right:1px solid var(--line);border-radius:0}
 .seg button:last-child{border-right:0}
@@ -102,7 +104,7 @@ button.render.on{background:var(--amber);color:#1a1205}
 /* ---- Cuenta / Hub ---- */
 a.btn{display:inline-flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:32px;color:var(--fg);text-decoration:none}
 a.btn:hover{border-color:#3b4250}
-.plpill{font:600 11px var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut);align-self:center;white-space:nowrap}
+.plpill{font:600 11px var(--mono);letter-spacing:.06em;border:1px solid var(--line);border-radius:3px;padding:4px 9px;color:var(--mut);align-self:center;white-space:nowrap}
 .plpill.pro{border-color:var(--amber);color:var(--amber)}
 .lock{font:600 9px var(--mono);letter-spacing:.08em;color:#1a1205;background:var(--amber);border-radius:3px;padding:1px 4px;margin-left:6px;vertical-align:middle}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -118,7 +120,7 @@ a.btn:hover{border-color:#3b4250}
 
 <div id="app">
  <header id="top">
-  <div class="brand"><span class="mark"></span>LUMINARIA <i>3D</i><small class="pro">PRO</small></div>
+  <div class="brand"><span class="mark"></span>Luminaria X</div>
   <div class="seg" id="viewSeg"><button data-v="studio" class="on">Estudio</button><button data-v="planta">Planta</button><button data-v="camara">Cámara</button></div>
   <div class="seg" id="modeSeg"><button data-m="translate" class="on">Mover</button><button data-m="rotate">Rotar</button><button data-m="scale">Escalar</button></div>
   <div class="actions">
@@ -976,8 +978,18 @@ $('#rbtn').addEventListener('click',()=>{if(!opt.quality&&!gate('render'))return
 $('#rsamp').addEventListener('change',e=>{if(e.target.value==='384'&&!gate('samples')){e.target.value=String(acc.max);return;}acc.max=+e.target.value;if(acc.n>acc.max)acc.n=acc.max;});
 $('#preset').addEventListener('change',e=>{if(e.target.value)loadPreset(e.target.value);e.target.value='';});
 const KEY='luminaria3d.escena.v2';
-$('#save').addEventListener('click',()=>{try{localStorage.setItem(KEY,JSON.stringify(serializeScene()));toast('Escena guardada en este navegador');}catch(_){toast('No se pudo guardar en este navegador');}});
-$('#load').addEventListener('click',()=>{try{const s=localStorage.getItem(KEY);if(!s){toast('Aún no hay una escena guardada');return;}loadScene(JSON.parse(s));toast('Escena cargada');}catch(_){toast('No se pudo cargar la escena');}});
+/* ---- Escenas guardadas: en la cuenta (por rodaje) o en este navegador ---- */
+const puente=()=>import('https://lopsar.github.io/LOPsarHub/kit/puente.js');let abierta=null;
+function mini(){try{const c=$('#cv');renderer.setScissorTest(false);renderer.setViewport(0,0,vp.clientWidth,vp.clientHeight);renderer.render(scene,studioCam);const o=document.createElement('canvas'),W=320;o.width=W;o.height=Math.round(W*c.height/c.width);o.getContext('2d').drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.6);}catch(_){return'';}}
+const locales=()=>{try{return JSON.parse(localStorage.getItem(KEY+'.lista')||'[]');}catch(_){return[];}};
+$('#save').addEventListener('click',async()=>{const img=mini(),data=JSON.stringify(serializeScene());let P=null,ro=[],act=null;if(ACC.user){try{P=await puente();ro=await P.rodajes();act=await P.activo();}catch(_){P=null;}}
+ const nm=h('input',{type:'text',value:abierta?abierta.nombre:'',placeholder:'Escena 2, contraluz de ventana','aria-label':'Nombre'}),rs=h('select',{'aria-label':'Rodaje'},h('option',{value:'',text:'Sin rodaje'}),ro.map(x=>h('option',{value:x.id,text:x.nombre})));rs.value=abierta&&abierta.rodaje||(act?act.id:'');
+ const guarda=async nueva=>{const n=nm.value.trim()||'Escena sin nombre';ov.remove();try{if(P){const d=await P.guardar('luminaria',Object.assign(!nueva&&abierta&&abierta.nube?{id:abierta.id,created:abierta.created}:{},{nombre:n,rodaje:rs.value,s:data,img}));abierta=Object.assign({nube:1},d);toast('Guardada en tu cuenta');}else{const l=locales().filter(x=>nueva||!abierta||x.id!==abierta.id),d={id:'l'+Date.now(),nombre:n,s:data,img};l.push(d);localStorage.setItem(KEY+'.lista',JSON.stringify(l.slice(-12)));abierta=d;toast('Guardada en este navegador');}}catch(_){toast('No se pudo guardar');}};
+ const ov=accModal([h('h2',{text:'Guardar escena'}),h('label',{},h('p',{text:'Nombre'}),nm),P?h('label',{},h('p',{text:'Rodaje'}),rs):h('p',{text:'Inicia sesión para guardarla en tu cuenta y verla en otros aparatos.'}),h('div',{class:'row'},abierta?h('button',{text:'Guardar como nueva',onclick:()=>guarda(true)}):null,h('button',{class:'pri',text:'Guardar',onclick:()=>guarda(false)})),h('button',{text:'Cancelar',onclick:()=>ov.remove()})]);nm.focus();});
+$('#load').addEventListener('click',async()=>{const box=h('div',{class:'esc'},h('p',{text:'Buscando…'})),ov=accModal([h('h2',{text:'Abrir escena'}),box,h('button',{text:'Cerrar',onclick:()=>ov.remove()})]);ov.firstChild.style.width='min(680px,100%)';let l=locales().map(x=>Object.assign({},x));try{const v=localStorage.getItem(KEY);if(v)l.push({id:'vieja',nombre:'Última guardada antes',s:v});}catch(_){}
+ let P=null;if(ACC.user){try{P=await puente();const ro=await P.rodajes();l=(await P.listar('luminaria')).map(x=>Object.assign({nube:1,rn:(ro.find(q=>q.id===x.rodaje)||{}).nombre},x)).reverse().concat(l);}catch(_){}}
+ box.textContent='';if(!l.length)box.append(h('p',{text:'Todavía no has guardado ninguna.'}));
+ l.forEach(x=>box.append(h('button',{class:'escb',onclick:()=>{try{loadScene(JSON.parse(x.s));abierta=x.id==='vieja'?null:x;ov.remove();toast('Escena abierta');}catch(_){toast('No se pudo abrir');}}},x.img?h('img',{src:x.img,alt:''}):h('span',{class:'noi'}),h('b',{text:x.nombre}),h('small',{text:x.nube?(x.rn||'Sin rodaje'):'En este navegador'}))));});
 
 /* ===== Cuenta, Hub y funciones por plan =====
    Niveles: 0 = sin cuenta · 1 = cuenta gratuita · 2 = plan Pro (lo decide el Hub). Cambia aquí qué función pide qué nivel. */
